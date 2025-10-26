@@ -1,11 +1,8 @@
 package tests;
 
-import com.codeborne.selenide.Configuration;
 import org.junit.jupiter.api.Test;
 import pages.RegistrationPage;
 
-import static com.codeborne.selenide.Condition.text;
-import static com.codeborne.selenide.Selenide.*;
 
 public class RegistrationFormTests extends TestBase {
 
@@ -50,12 +47,14 @@ public class RegistrationFormTests extends TestBase {
         registrationPage.openPage()
                 .setFirstName("Cаша")
                 .setLastName("Смирнов")
+                .setEmail("mailtest@test.test")
                 .setGender("Male")
                 .setUserNumber("8999999999")
                 .submitPracticeForm();
 
         registrationPage.verifyResultsAppears()
-                .checkResult("Student Name", "Саша Смирнов")
+                .checkResult("Student Name", "Cаша Смирнов")
+                .checkResult("Student Email", "mailtest@test.test")
                 .checkResult("Gender", "Male")
                 .checkResult("Mobile", "8999999999");
     }
@@ -65,7 +64,7 @@ public class RegistrationFormTests extends TestBase {
 
         registrationPage.openPage()
                 .setFirstName("Саша")
-                .setLastName("Фамилия")
+                .setLastName("Смирнов")
                 .setGender("Male")
                 .setUserNumber("")
                 .submitPracticeForm();

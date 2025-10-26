@@ -1,10 +1,11 @@
 package pages;
 
+import com.codeborne.selenide.Selenide;
 import com.codeborne.selenide.SelenideElement;
 import pages.components.CalendarComponent;
 import pages.components.ResultComponent;
 
-import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.*;
 import static com.codeborne.selenide.Selectors.byText;
 import static com.codeborne.selenide.Selenide.*;
 import static com.codeborne.selenide.Selenide.executeJavaScript;
@@ -27,6 +28,8 @@ public class RegistrationPage {
 
     CalendarComponent calendarComponent = new CalendarComponent();
     ResultComponent resultComponent = new ResultComponent();
+
+
 
 
     public RegistrationPage openPage() {
@@ -83,12 +86,14 @@ public class RegistrationPage {
 
 
     public RegistrationPage setSubjects(String value) {
+        subjectsInput.setValue(value).shouldBe(enabled);
         subjectsInput.setValue(value).pressEnter();
 
         return this;
     }
 
     public RegistrationPage setHobbies(String value) {
+        hobbiesInput.$(byText(value)).shouldBe(enabled);
         hobbiesInput.$(byText(value)).click();
 
         return this;
@@ -116,21 +121,27 @@ public class RegistrationPage {
     }
 
     public void submitPracticeForm() {
+        executeJavaScript("window.scrollTo(0, document.body.scrollHeight)");
+        Selenide.element("#submit").shouldBe(visible);
         submitTab.click();
 
     }
 
     public RegistrationPage verifyResultsAppears() {
+
         resultComponent.verifyResultsAppears();
 
         return this;
     }
 
     public RegistrationPage checkResult(String key, String value) {
+
         resultComponent.checkResult(key, value);
 
         return this;
     }
+
+
 
     public void verifyNegativeResultsAppears() {
         resultComponent.verifyNegativeResultsAppears();
